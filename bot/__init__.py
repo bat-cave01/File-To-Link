@@ -1,3 +1,12 @@
+
+import asyncio
+
+# Create an event loop before Hydrogram initializes
+try:
+    asyncio.get_event_loop()
+except RuntimeError:
+    asyncio.set_event_loop(asyncio.new_event_loop())
+
 from hydrogram import Client
 from logging import getLogger
 from logging.config import dictConfig
@@ -9,11 +18,11 @@ version = 1.8
 logger = getLogger('bot')
 
 TelegramBot = Client(
-    name = 'bot',
-    api_id = Telegram.API_ID,
-    api_hash = Telegram.API_HASH,
-    bot_token = Telegram.BOT_TOKEN,
-    plugins = {'root': 'bot/plugins'},
-    sleep_threshold = -1,
-    max_concurrent_transmissions = 10,
+    name='bot',
+    api_id=Telegram.API_ID,
+    api_hash=Telegram.API_HASH,
+    bot_token=Telegram.BOT_TOKEN,
+    plugins={'root': 'bot/plugins'},
+    sleep_threshold=-1,
+    max_concurrent_transmissions=10,
 )
