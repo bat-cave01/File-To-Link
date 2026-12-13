@@ -1,5 +1,5 @@
 hydrogram
-tgcrypto
+
 quart
 uvicorn
 
